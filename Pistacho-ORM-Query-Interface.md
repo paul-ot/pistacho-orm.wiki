@@ -261,3 +261,27 @@ SQL-->  SELECT count(*) FROM people []
 SQL-->  SELECT count(*) FROM people WHERE first_name = %s ['test']
 2
 ```
+
+
+Updating a record
+```python
+person = Person.find(2)
+person.update(first_name='Paul', address='My house 123')
+```
+Result:
+```text
+SQL--> SELECT * FROM people WHERE id = %s (2,)
+SQL-->  UPDATE people SET id = %s, first_name = %s, last_name = %s, address = %s WHERE id = 2; [2, 'Paul', 'Marclay', 'My house 123']
+```
+
+Deleting a record
+```python
+person = Person.find(5)
+person.delete()
+```
+Result:
+```text
+SQL--> SELECT * FROM people WHERE id = %s (5,)
+SQL-->  DELETE FROM people WHERE id = %s; [5]
+```
+
