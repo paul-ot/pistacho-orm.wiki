@@ -1,2 +1,2 @@
-Welcome to the pistacho-orm wiki!
+Welcome to the Pistacho ORM wiki!
 
